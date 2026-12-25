@@ -20,7 +20,7 @@ import { PaymentFlow } from '../../../../common/models/PaymentFlow';
 import { PgCheckoutPaymentFlow } from './PgCheckoutPaymentFlow';
 
 /**
- * Creates a request to initiate a order for SDK Integration
+ * Creates a request to initiate an order for SDK Integration
  * 1. For Standard Checkout -> CreateSdkOrderRequest.StandardCheckoutBuilder()
  * 2. For Custom Checkout -> CreateSdkOrderRequest.CustomCheckoutBuilder()
  */
