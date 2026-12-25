@@ -111,7 +111,7 @@ export class TokenService {
 
   private fetchTokenFromPhonePe = async (forceRefresh = false) => {
     await this.mutex.runExclusive(async () => {
-      // if multiple operations call the fetchTokenFromPhonePe, first operations will enter and fetch the token, and the subsequent operations will use the fetched token, avoiding unnecessary api call
+      // if multiple operations call the fetchTokenFromPhonePe, the first operation will enter and fetch the token, and the subsequent operations will use the fetched token, avoiding unnecessary API calls
       if (forceRefresh != true && this.isCachedTokenValid()) {
         return;
       }
