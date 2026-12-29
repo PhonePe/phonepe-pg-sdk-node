@@ -14,7 +14,7 @@
  *  limitations under the License.
  */
 
-import { createHash } from 'crypto';
+import { createHash, timingSafeEqual } from 'crypto';
 
 enum SHA_ALGORITHM {
   SHA256 = 'SHA256',
@@ -44,6 +44,14 @@ export class CommonUtils {
     authorization: string
   ) {
     const sha256 = this.calculateSha256({ username, password });
-    return sha256 == authorization;
+    if (typeof authorization !== 'string') {
+      return false;
+    }
+    const expected = Buffer.from(sha256, 'utf8');
+    const provided = Buffer.from(authorization, 'utf8');
+    if (expected.length !== provided.length) {
+      return false;
+    }
+    return timingSafeEqual(expected, provided);
   }
 }
